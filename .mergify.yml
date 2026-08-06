@@ -1,0 +1,14 @@
+queue_rules:
+  - name: default
+    queue_conditions:
+      - check-success = CI
+    merge_conditions:
+      - check-success = CI
+
+pull_request_rules:
+  - name: auto-merge
+    conditions:
+      - check-success = CI
+    actions:
+      queue:
+
